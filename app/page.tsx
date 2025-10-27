@@ -313,53 +313,90 @@ export default function Home() {
         <span className="text-sm font-medium">Back to Home</span>
       </motion.button>
 
-      <div className="w-full max-w-7xl mobile-grid gap-4 lg:gap-6">
-        {/* Game Board - Takes up most of the space */}
-        <div className="flex justify-center order-1 lg:order-1">
-          <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            className="w-full max-w-md lg:max-w-none"
-          >
-            <div className="glass-dark rounded-lg p-2 sm:p-4">
-              <GameBoard gameState={gameState} />
-            </div>
-          </motion.div>
+      <div className="w-full max-w-7xl">
+        {/* Mobile Layout */}
+        <div className="mobile-grid gap-4 lg:hidden">
+          {/* Game Board */}
+          <div className="flex justify-center order-1">
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.5 }}
+              className="w-full max-w-md"
+            >
+              <div className="glass-dark rounded-lg p-2 sm:p-4">
+                <GameBoard gameState={gameState} />
+              </div>
+            </motion.div>
+          </div>
+          
+          {/* Side Panel */}
+          <div className="space-y-4 order-2">
+            <motion.div
+              initial={{ x: 50, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{ delay: 0.2, duration: 0.5 }}
+            >
+              <GameInfo gameState={gameState} />
+            </motion.div>
+            
+            <motion.div
+              initial={{ x: 50, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{ delay: 0.4, duration: 0.5 }}
+            >
+              <NextPiece piece={gameState.nextPiece} />
+            </motion.div>
+          </div>
         </div>
-        
-        {/* Side Panel */}
-        <div className="space-y-4 lg:space-y-6 order-2 lg:order-2">
-          <motion.div
-            initial={{ x: 50, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-          >
-            <GameInfo gameState={gameState} />
-          </motion.div>
+
+        {/* Desktop Layout - Side by Side */}
+        <div className="hidden lg:flex gap-8 items-start">
+          {/* Game Board - Left Side */}
+          <div className="flex-1 max-w-2xl">
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.5 }}
+            >
+              <div className="glass-dark rounded-lg p-4">
+                <GameBoard gameState={gameState} />
+              </div>
+            </motion.div>
+          </div>
           
-          <motion.div
-            initial={{ x: 50, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ delay: 0.4, duration: 0.5 }}
-          >
-            <NextPiece piece={gameState.nextPiece} />
-          </motion.div>
-          
-          <motion.div
-            initial={{ x: 50, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ delay: 0.6, duration: 0.5 }}
-            className="hidden lg:block"
-          >
-            <GameControls
-              onPause={pauseGame}
-              onReset={resetGame}
-              onBackToHome={handleBackToHome}
-              paused={gameState.paused}
-              gameOver={gameState.gameOver}
-            />
-          </motion.div>
+          {/* Side Panel - Right Side */}
+          <div className="w-80 space-y-6">
+            <motion.div
+              initial={{ x: 50, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{ delay: 0.2, duration: 0.5 }}
+            >
+              <GameInfo gameState={gameState} />
+            </motion.div>
+            
+            <motion.div
+              initial={{ x: 50, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{ delay: 0.4, duration: 0.5 }}
+            >
+              <NextPiece piece={gameState.nextPiece} />
+            </motion.div>
+            
+            <motion.div
+              initial={{ x: 50, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{ delay: 0.6, duration: 0.5 }}
+            >
+              <GameControls
+                onPause={pauseGame}
+                onReset={resetGame}
+                onBackToHome={handleBackToHome}
+                paused={gameState.paused}
+                gameOver={gameState.gameOver}
+              />
+            </motion.div>
+          </div>
         </div>
       </div>
       
