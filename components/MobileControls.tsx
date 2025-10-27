@@ -28,7 +28,7 @@ export default function MobileControls({
   gameOver
 }: MobileControlsProps) {
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 p-4 bg-black/50 backdrop-blur-sm">
+    <div className="fixed bottom-0 left-0 right-0 z-50 p-4 bg-black/50 backdrop-blur-sm lg:hidden">
       <div className="max-w-md mx-auto">
         {/* Control Buttons */}
         <div className="grid grid-cols-3 gap-3 mb-4">
@@ -48,8 +48,7 @@ export default function MobileControls({
           {/* Rotate */}
           <div className="col-start-2 row-start-1">
             <Button
-              onTouchStart={onRotate}
-              onMouseDown={onRotate}
+              onClick={onRotate}
               variant="neon"
               size="lg"
               className="w-full h-16 text-2xl font-bold"
@@ -88,8 +87,7 @@ export default function MobileControls({
         {/* Action Buttons */}
         <div className="grid grid-cols-2 gap-2 mb-2">
           <Button
-            onTouchStart={onDrop}
-            onMouseDown={onDrop}
+            onClick={onDrop}
             variant="neon"
             size="sm"
             className="text-sm"
@@ -98,8 +96,7 @@ export default function MobileControls({
           </Button>
           
           <Button
-            onTouchStart={onPause}
-            onMouseDown={onPause}
+            onClick={onPause}
             variant="glass"
             size="sm"
             disabled={gameOver}
@@ -111,8 +108,7 @@ export default function MobileControls({
         
         <div className="grid grid-cols-2 gap-2">
           <Button
-            onTouchStart={onReset}
-            onMouseDown={onReset}
+            onClick={onReset}
             variant="glass"
             size="sm"
             className="text-sm"
@@ -121,8 +117,7 @@ export default function MobileControls({
           </Button>
           
           <Button
-            onTouchStart={onBackToHome}
-            onMouseDown={onBackToHome}
+            onClick={onBackToHome}
             variant="glass"
             size="sm"
             className="text-sm flex items-center gap-1"

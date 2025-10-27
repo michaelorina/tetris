@@ -298,7 +298,7 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-tetris-bg via-gray-900 to-tetris-bg flex items-center justify-center p-2 sm:p-4 pb-24 sm:pb-4">
+    <div className="min-h-screen bg-gradient-to-br from-tetris-bg via-gray-900 to-tetris-bg flex items-center justify-center p-2 sm:p-4 pb-24 lg:pb-4">
       {/* Back to Home Button */}
       <motion.button
         initial={{ opacity: 0, y: -20 }}
