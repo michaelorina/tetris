@@ -9,6 +9,7 @@ import NextPiece from '@/components/NextPiece';
 import GameInfo from '@/components/GameInfo';
 import GameControls from '@/components/GameControls';
 import GameOverModal from '@/components/GameOverModal';
+import MobileControls from '@/components/MobileControls';
 
 const getPieceColor = (colorClass: string): string => {
   const colorMap: Record<string, string> = {
@@ -30,6 +31,10 @@ export default function Home() {
   const handleStartGame = () => {
     setShowIntro(false);
     resetGame();
+  };
+
+  const handleBackToHome = () => {
+    setShowIntro(true);
   };
 
   if (showIntro) {
@@ -89,6 +94,16 @@ export default function Home() {
                 <p className="text-lg sm:text-xl text-gray-300 leading-relaxed">
                   From childhood wonder to timeless classic, experience the magic that captivated millions.
                 </p>
+                <div className="mt-6">
+                  <Button
+                    onClick={handleStartGame}
+                    variant="neon"
+                    size="lg"
+                    className="text-lg px-8 py-4 animate-bounce-slow"
+                  >
+                    Start Playing Now
+                  </Button>
+                </div>
               </motion.div>
             </div>
 
@@ -217,50 +232,6 @@ export default function Home() {
             </div>
           </section>
 
-          {/* Technical Features Section */}
-          <section className="px-4 sm:px-8 lg:px-12 py-16">
-            <div className="max-w-6xl mx-auto">
-              <motion.div
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 1.8 }}
-                className="text-center mb-12"
-              >
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
-                  Built with Modern Technology
-                </h2>
-                <p className="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto">
-                  This project showcases the power of combining classic game design with cutting-edge web technologies.
-                </p>
-              </motion.div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {[
-                  { title: "Next.js 14", desc: "React framework with App Router", color: "tetris-i" },
-                  { title: "TypeScript", desc: "Type safety and better DX", color: "tetris-o" },
-                  { title: "Tailwind CSS", desc: "Utility-first styling", color: "tetris-s" },
-                  { title: "Framer Motion", desc: "Smooth animations", color: "tetris-t" },
-                  { title: "Shadcn/UI", desc: "Beautiful components", color: "tetris-z" },
-                  { title: "Custom Hooks", desc: "Clean game logic", color: "tetris-j" }
-                ].map((tech, i) => (
-                  <motion.div
-                    key={tech.title}
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 2 + i * 0.1 }}
-                    className="glass-dark rounded-xl p-6 text-center"
-                  >
-                    <h3 className={`text-xl font-bold text-${tech.color} mb-2`}>
-                      {tech.title}
-                    </h3>
-                    <p className="text-sm text-gray-300">
-                      {tech.desc}
-                    </p>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </section>
 
           {/* Call to Action Section */}
           <section className="px-4 sm:px-8 lg:px-12 py-16">
@@ -305,26 +276,12 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 2.6 }}
             className="lg:hidden px-4 pb-8"
           >
-            <div className="glass-dark rounded-2xl p-6">
-              <h3 className="text-xl font-bold text-tetris-i mb-4 text-center">Quick Start</h3>
-              <div className="grid grid-cols-2 gap-4 text-sm text-gray-300 mb-6">
-                <div className="flex justify-between">
-                  <span>Move:</span>
-                  <span className="text-tetris-o font-mono">← → ↓</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Rotate:</span>
-                  <span className="text-tetris-o font-mono">↑</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Drop:</span>
-                  <span className="text-tetris-o font-mono">Space</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Pause:</span>
-                  <span className="text-tetris-o font-mono">P</span>
-                </div>
-              </div>
+            <div className="glass-dark rounded-2xl p-6 text-center">
+              <h3 className="text-xl font-bold text-tetris-i mb-4">Ready to Play?</h3>
+              <p className="text-sm text-gray-300 mb-6">
+                Use the touch controls at the bottom of the screen to play. 
+                Move pieces left/right, rotate, and drop them to clear lines!
+              </p>
               <Button
                 onClick={handleStartGame}
                 variant="neon"
@@ -341,7 +298,21 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-tetris-bg via-gray-900 to-tetris-bg flex items-center justify-center p-2 sm:p-4">
+    <div className="min-h-screen bg-gradient-to-br from-tetris-bg via-gray-900 to-tetris-bg flex items-center justify-center p-2 sm:p-4 pb-24 sm:pb-4">
+      {/* Back to Home Button */}
+      <motion.button
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        onClick={handleBackToHome}
+        className="fixed top-4 left-4 z-50 glass-dark rounded-lg px-4 py-2 text-white hover:bg-white/20 transition-all duration-200 flex items-center gap-2"
+      >
+        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        <span className="text-sm font-medium">Back to Home</span>
+      </motion.button>
+
       <div className="w-full max-w-7xl mobile-grid gap-4 lg:gap-6">
         {/* Game Board - Takes up most of the space */}
         <div className="flex justify-center order-1 lg:order-1">
@@ -379,16 +350,32 @@ export default function Home() {
             initial={{ x: 50, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ delay: 0.6, duration: 0.5 }}
+            className="hidden lg:block"
           >
             <GameControls
               onPause={pauseGame}
               onReset={resetGame}
+              onBackToHome={handleBackToHome}
               paused={gameState.paused}
               gameOver={gameState.gameOver}
             />
           </motion.div>
         </div>
       </div>
+      
+      {/* Mobile Controls */}
+      <MobileControls
+        onMoveLeft={() => movePiece(-1, 0)}
+        onMoveRight={() => movePiece(1, 0)}
+        onMoveDown={() => movePiece(0, 1)}
+        onRotate={rotatePieceAction}
+        onDrop={dropPiece}
+        onPause={pauseGame}
+        onReset={resetGame}
+        onBackToHome={handleBackToHome}
+        paused={gameState.paused}
+        gameOver={gameState.gameOver}
+      />
       
       <GameOverModal gameState={gameState} onReset={resetGame} />
       
@@ -401,7 +388,7 @@ export default function Home() {
             className="glass-dark border-tetris-line rounded-lg p-6 sm:p-8 text-center max-w-sm w-full"
           >
             <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">PAUSED</h2>
-            <p className="text-gray-300 mb-4">Press P to resume</p>
+            <p className="text-gray-300 mb-4">Tap resume to continue</p>
             <Button
               onClick={pauseGame}
               variant="neon"
